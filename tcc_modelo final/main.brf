@@ -1,0 +1,20 @@
+\backcite {sommerville}{{4}{1}{chapter.1}}
+\backcite {sommerville}{{4}{1.2.1}{subsection.1.2.1}}
+\backcite {lgpd}{{7}{2.8}{section.2.8}}
+\backcite {lei4591}{{7}{2.8}{section.2.8}}
+\backcite {codcivil}{{7}{2.8}{section.2.8}}
+\backcite {abnt}{{7}{2.8}{section.2.8}}
+\backcite {owasp}{{7}{2.8}{section.2.8}}
+\backcite {lei4591}{{8}{2.9}{section.2.9}}
+\backcite {sommerville}{{8}{2.9}{section.2.9}}
+\backcite {pressman}{{8}{2.9}{section.2.9}}
+\backcite {sommerville, pressman}{{8}{2.9}{section.2.9}}
+\backcite {sommerville, pressman}{{8}{2.9}{section.2.9}}
+\backcite {secovi}{{8}{2.9}{section.2.9}}
+\backcite {lgpd}{{9}{{{RNF1:}}}{Item.11}}
+\backcite {pressman}{{9}{{{RNF5:}}}{Item.15}}
+\backcite {pressman}{{11}{3.2.2}{subsection.3.2.2}}
+\backcite {lgpd}{{16}{3.5.1}{subsection.3.5.1}}
+\backcite {lei4591, codcivil}{{16}{3.5.2}{subsection.3.5.2}}
+\backcite {lei4591, codcivil}{{16}{3.5.2}{subsection.3.5.2}}
+\backcite {abnt}{{17}{3.5.3}{subsection.3.5.3}}

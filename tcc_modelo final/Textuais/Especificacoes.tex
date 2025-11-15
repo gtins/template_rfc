@@ -1,0 +1,189 @@
+\chapter{ESPECIFICAÇÕES TÉCNICAS}
+
+\section{REQUISITOS DE SOFTWARE}
+
+\subsection{Requisitos Funcionais (RF)}
+\begin{enumerate}[label=RF\arabic*:]
+    \item O sistema deve permitir cadastro e autenticação de usuários (Síndico e Morador).
+    \item O sistema deve permitir registrar e gerenciar atividades periódicas com cronogramas.
+    \item O sistema deve permitir registrar atividades pontuais (ocorências, chamados).
+    \item O sistema deve permitir controlar reservas de áreas comuns com regras de conflito.
+    \item O sistema deve permitir registrar entradas e saídas financeiras simplificadas.
+    \item O sistema deve permitir visualizar dashboard de resumo de atividades e finanças.
+    \item O sistema deve permitir visualizar um calendário com atividades e reservas.
+    \item O sistema deve permitir visualizar relatórios básicos com filtros.
+    \item O sistema deve permitir visualizar histórico de auditoria de ações (Audit Logs).
+    \item O sistema deve permitir o armazenamento seguro de logs estruturados e centralizados.
+\end{enumerate}
+
+\subsection{Requisitos Não-Funcionais (RNF)}
+\begin{enumerate}[label=RNF\arabic*:]
+    \item O sistema deve garantir a pseudonimização dos dados pessoais sensíveis e restrição de acesso a dados de moradores, conforme a LGPD \cite{lgpd}.
+    \item O sistema deve utilizar autenticação segura (JWT) e armazenamento de senhas com função hash bcrypt ou Argon2.
+    \item A aplicação deve ser responsiva, garantindo usabilidade em dispositivos móveis (Web Responsiva).
+    \item A aplicação deve possuir deploy automatizado (CI/CD) com containers Docker, facilitando a portabilidade.
+    \item O tempo de resposta das operações críticas (criação de tarefa e verificação de reserva) deve ser inferior a 800 ms \cite{pressman}.
+    \item O sistema deve ser escalável horizontalmente, utilizando contêineres e um banco de dados relacional.
+\end{enumerate}
+
+\subsection{Representação dos Requisitos — Casos de Uso}
+
+\begin{center}
+    \includegraphics[width=\textwidth]{Textuais/Figuras/caso_uso.png}
+    \\\textbf{Figura 1 - Caso de Uso.}
+    \fonte{\me{2025}} %% Elaborada pelo autor!
+\end{center}
+
+
+\subsection{Aderência aos Requisitos da Linha de Projeto}
+A linha de projeto escolhida é \textbf{Aplicações Web}. O SindiGo! adere aos requisitos obrigatórios da linha ao:
+\begin{itemize}
+    \item Desenvolver uma interface de usuário acessível via navegador web (Frontend React).
+    \item Utilizar uma API REST para comunicação entre o frontend e o backend (Java Spring Boot).
+    \item Assegurar a segurança da comunicação e do armazenamento de dados (SSL/TLS, JWT e OWASP Top 10).
+    \item Utilizar metodologias e ferramentas de desenvolvimento moderno, como containerização (Docker) e CI/CD.
+\end{itemize}
+
+% -------------------------------------------------------------
+\section{CONSIDERAÇÕES DE DESIGN}
+
+\subsection{Visão Inicial da Arquitetura}
+A arquitetura do SindiGo! é baseada em três contêineres principais que se comunicam via rede interna no ambiente de hospedagem:
+\begin{itemize}
+    \item Frontend (React).
+    \item Backend (Spring Boot).
+    \item Banco de Dados (PostgreSQL).
+\end{itemize}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\textwidth]{Textuais/Figuras/containers.png}
+  \\\textbf{Figura 2 - Visão de Contêiner (C4 Model simplificado).}
+  \fonte{\me{2025}} %% Elaborada pelo autor!
+  \label{fig:containers}
+\end{figure}
+
+\subsection{Padrões de Arquitetura}
+O projeto adota o padrão Arquitetura em Camadas, com foco na separação de responsabilidades e na organização Model-View-Controller (MVC) para o desenvolvimento do backend (API REST) \cite{pressman}.
+
+\subsection{Modelo Entidade Relacionamento}
+
+\begin{center}
+    \includegraphics[width=1\textwidth]{Textuais/Figuras/entidade_relacional.png}
+    \\\textbf{Figura 3 - Modelo Entidade-Relacionamento (DER).}
+    \fonte{\me{2025}} %% Elaborada pelo autor!
+\end{center}
+
+\subsection{Diagramas}
+Os diagramas utilizados para a especificação do projeto são:
+\begin{itemize}
+    \item Diagrama de Casos de Uso (UML) para mapear os requisitos funcionais.
+    \item Visão de Contêiner (C4 Model) para ilustrar a arquitetura e os componentes de software.
+    \item Diagrama Entidade-Relacionamento (DER) para modelar a persistência de dados.
+\end{itemize}
+
+\subsection{Mockups das Telas Principais}
+
+\begin{center}
+    \includegraphics[width=1\textwidth]{Textuais/Figuras/UI_1.png}
+    \\\textbf{Figura 4 - Tela Inicial (Dashboard).}
+    \fonte{\me{2025}} %% Elaborada pelo autor!
+\end{center}
+
+\begin{center}
+    \includegraphics[width=1\textwidth]{Textuais/Figuras/UI_2.png}
+    \\\textbf{Figura 5 - Tela de gerenciamento do prédio.}
+    \fonte{\me{2025}} %% Elaborada pelo autor!
+\end{center}
+
+\begin{center}
+    \includegraphics[width=1\textwidth]{Textuais/Figuras/UI_3.png}
+    \\\textbf{Figura 6 - Tela de Movimentações financeiras simplificada.}
+    \fonte{\me{2025}} %% Elaborada pelo autor!
+\end{center}
+
+\subsection{Decisões e Alternativas Consideradas}
+\begin{itemize}
+    \item \textbf{Backend (Java/Spring Boot):} Java e Spring Boot foram escolhidos pela robustez, performance e ecossistema maduro para sistemas transacionais e de segurança.
+    \item \textbf{Frontend (React):} React foi escolhido pela sua grande comunidade, documentação e ferramentas de testes maduras, garantindo a interface responsiva.
+    \item \textbf{Banco de Dados (PostgreSQL):} PostgreSQL foi escolhido por ser um banco de dados relacional que atende à necessidade de integridade transacional dos dados críticos do condomínio (Reservas, Financeiro e Auditoria).
+\end{itemize}
+
+% -------------------------------------------------------------
+\section{FERRAMENTAS TECNOLÓGICA}
+
+\subsection{Linguagens de Programação}
+\begin{itemize}
+    \item \textbf{Java (Backend).}
+    \item \textbf{JavaScript / TypeScript (Frontend).}
+    \item \textbf{SQL (Banco de Dados).}
+\end{itemize}
+
+\subsection{Frameworks e Bibliotecas}
+\begin{itemize}
+    \item \textbf{Backend:} Spring Boot, Spring Security, Hibernate/JPA.
+    \item \textbf{Frontend:} React, Tailwind CSS.
+\end{itemize}
+
+\subsection{Ferramentas de Desenvolvimento e Gestão}
+\begin{itemize}
+    \item \textbf{Versionamento:} Git e GitHub.
+    \item \textbf{Integração Contínua/Entrega Contínua (CI/CD):} GitHub Actions.
+    \item \textbf{Containerização:} Docker.
+    \item \textbf{Monitoramento de Qualidade:} SonarCloud.
+\end{itemize}
+
+\subsection{Testes}
+\begin{itemize}
+    \item \textbf{Testes Unitários:} JUnit (Backend), Jest (Frontend).
+    \item \textbf{Testes de Interface:} React Testing Library.
+\end{itemize}
+
+\subsection{Licenciamento}
+A licença sugerida para o código-fonte do SindiGo! é a Licença MIT.
+
+\subsection{Hospedagem}
+O frontend será hospedado no Vercel, o backend no Microsoft Azure, juntamente do banco de dados, no Azure Database for PostgreSQL.
+
+% -------------------------------------------------------------
+\section{CONSIDERAÇÕES DE SEGURANÇA}
+
+\subsection{Riscos Identificados}
+\begin{itemize}
+    \item Falhas de autenticação e autorização (A07:2021 do OWASP).
+    \item Injeção de código (SQL Injection e XSS).
+    \item Exposição de dados sensíveis de moradores.
+    \item Ataques de força bruta ao endpoint de login.
+\end{itemize}
+
+\subsection{Medidas de Mitigação}
+\begin{itemize}
+    \item \textbf{Senhas:} Uso de funções hash fortes (bcrypt ou Argon2).
+    \item \textbf{Autenticação:} Implementação de tokens JWT com expiração curta, complementados por refresh tokens e estratégia de revogação.
+    \item \textbf{Validação de Entrada:} Validação rigorosa de todos os dados de entrada no backend (API).
+    \item \textbf{MFA} Implementação de Multifactor Authentication (MFA) através da API do Google, que será usada para login.
+    \item \textbf{Dados:} Restrição de acesso aos dados pessoais no banco de dados e uso de criptografia em trânsito (HTTPS/TLS).
+\end{itemize}
+
+\subsection{Responsabilidade Ética}
+A responsabilidade ética foca no uso estritamente necessário dos dados (minimização), garantindo a transparência e o direito à privacidade, em conformidade com a LGPD.
+
+% -------------------------------------------------------------
+\section{CONFORMIDADE E NORMAS APLICÁVEIS}
+\subsection{LGPD – Lei Geral de Proteção de Dados (Lei nº 13.709/2018) \cite{lgpd}}
+\begin{itemize}
+    \item \textbf{Minimização de Dados:} Coletar apenas dados estritamente necessários.
+    \item \textbf{Consentimento e Transparência:} Exibir Política de Privacidade e permitir o acesso ou exclusão de dados.
+    \item \textbf{Segurança:} Implementar medidas de segurança técnica para proteger os dados.
+\end{itemize}
+
+\subsection{Lei dos Condomínios (Lei nº 4.591/1964) e Código Civil (Lei nº 10.406/2002) \cite{lei4591, codcivil}}
+\begin{itemize}
+    \item \textbf{Reservas de Áreas Comuns:} O módulo de reservas obedecerá às regras de uso e conflito.
+    \item \textbf{Transparência Financeira:} O módulo financeiro facilitará a prestação de contas básica.
+\end{itemize}
+
+\subsection{ABNT NBR 16280: Gestão de Reformas em Edificações \cite{abnt}}
+\begin{itemize}
+    \item \textbf{Rastreabilidade de Manutenção:} O módulo de tarefas permitirá o registro de planos de manutenção preventiva e obras.
+\end{itemize}

@@ -1,0 +1,72 @@
+\chapter{Descrição do Projeto}
+
+\section{Linha de Projeto}
+O SindiGo! se enquadra na categoria de Aplicações Web (Web Apps).
+
+\section{Tema do Projeto}
+O projeto SindiGo! é um Sistema Web de Gestão Condominial focado em síndicos e administradoras. O produto consiste em uma plataforma centralizada para a organização e rastreabilidade das rotinas operacionais e atividades de um condomínio (periódicas e pontuais), controle de reservas de áreas comuns e gestão financeira simplificada.
+
+\section{Propósito e Uso Prático}
+O propósito principal é resolver a descentralização da informação e a falta de rastreabilidade nas rotinas administrativas condominiais, problemas que causam ruído de comunicação e retrabalho.
+
+Na prática, a solução será utilizada por:
+\begin{itemize}
+    \item Síndicos/Administradores: Para planejar e registrar a execução de tarefas (ex. manutenção de elevadores, limpeza de caixa d'água), anexar comprovantes, visualizar relatórios gerenciais e aprovar reservas.
+    \item Moradores: Para solicitar a reserva de áreas comuns (com verificação automática de conflito) e acompanhar as atividades de manutenção e as prestações de contas de forma transparente.
+\end{itemize}
+
+\section{Público-Alvo}
+O público-alvo principal é composto por Síndicos Profissionais e Administradoras Condominiais que buscam uma ferramenta especializada e leve para a gestão operacional. O público secundário são os Moradores dos condomínios, que se beneficiarão da transparência e da facilidade na comunicação e reservas.
+
+\section{Problemas a Resolver}
+\begin{itemize}
+    \item Falta de rastreabilidade de atividades e decisões, dificultando a prestação de contas.
+    \item Conflitos e sobreposição de horários em reservas de áreas comuns.
+    \item Dificuldade em consolidar movimentações financeiras básicas e comprovantes para relatórios simples.
+    \item Ruído de comunicação e sobrecarga de mensagens em grupos de aplicativos (WhatsApp), onde o histórico se perde.
+\end{itemize}
+
+\section{Diferenciação/Ineditismo}
+O principal diferencial do SindiGo! reside no seu foco na rastreabilidade das rotinas operacionais do síndico. Enquanto muitas plataformas de mercado se concentram na emissão de boletos ou na gestão de locação (ERP financeiro), o SindiGo! prioriza a gestão de tarefas periódicas e pontuais com um sistema que permite o registro de execução com foto/comprovante e histórico.
+
+Essa especialização, validada por feedback de síndicos, preenche a lacuna de plataformas que, embora robustas, são complexas e não oferecem visibilidade detalhada do progresso e histórico das rotinas diárias.
+
+\section{Limitações}
+O projeto SindiGo!, em seu escopo inicial (RFC), terá as seguintes limitações:
+\begin{itemize}
+    \item Não será um ERP financeiro completo, excluindo integração bancária automatizada e emissão de boletos.
+    \item Não contará com um aplicativo mobile nativo (apenas interface web responsiva).
+    \item Integrações avançadas e módulos jurídico-legais detalhados estão fora do escopo inicial.
+\end{itemize}
+
+\section{Normas e Legislações Aplicáveis}
+\begin{itemize}
+    \item LGPD (Lei nº 13.709/2018) \cite{lgpd}: Relevante para garantir a anonimização, pseudonimização e o tratamento seguro dos dados pessoais de moradores e usuários, aplicando-se aos módulos de cadastro e auditoria.
+    \item Lei dos Condomínios (Lei nº 4.591/1964) \cite{lei4591} e Código Civil (Lei nº 10.406/2002) \cite{codcivil}: Aplica-se à estrutura de gestão condominial, ao controle de reservas de áreas comuns e à prestação de contas simplificada.
+    \item ABNT NBR 16280:2014 \cite{abnt}: Norma que trata da gestão de reformas em edificações, o que é relevante para o módulo de registro e acompanhamento de tarefas e obras.
+    \item OWASP Top 10 (2021) \cite{owasp}: Diretrizes de segurança essenciais para proteger a aplicação web contra vulnerabilidades críticas, sendo a base para os requisitos de autenticação e proteção de rotas.
+\end{itemize}
+
+\section{MÉTRICAS DE SUCESSO}
+
+As métricas iniciais para avaliar o sucesso e a efetividade do projeto SindiGo! são baseadas na melhoria da eficiência operacional, na rastreabilidade dos processos e na qualidade técnica do software.
+
+\begin{itemize}
+    \item \textbf{Eficiência e Rastreabilidade de Processos (Funcional):}
+    \begin{itemize}
+        \item Taxa de Conflito de Reservas: Redução dos conflitos de agendamento de áreas comuns, garantida pela lógica de verificação de conflito do sistema no momento da reserva \cite{lei4591}.
+        \item Aderência ao Registro de Tarefas: Garantir que 75\% das tarefas periódicas (como manutenção e limpeza) registradas no sistema sejam marcadas como concluídas com o anexo de evidência (foto/comprovante), estabelecendo um histórico de rastreabilidade auditável \cite{sommerville}.
+    \end{itemize}
+
+    \item \textbf{Qualidade de Software (Não Funcional):}
+    \begin{itemize}
+        \item Tempo de Resposta (API): O tempo médio de resposta das operações críticas (criação de tarefa e verificação de reserva) deve ser inferior a 800 ms, conforme padrões aceitáveis de usabilidade web \cite{pressman}.
+        \item Cobertura de Testes: A cobertura de testes unitários do backend deve atingir um mínimo de 60\% para os módulos de domínio (Atividades e Reservas), garantindo a integridade lógica do núcleo do sistema \cite{sommerville, pressman}.
+    \end{itemize}
+
+    \item \textbf{Adoção e Usabilidade (Piloto):}
+    \begin{itemize}
+        \item Satisfação do Síndico: A ferramenta deve ser classificada como "Fácil" ou "Muito Fácil" de usar pelo síndico piloto, em pesquisa de satisfação após 30 dias de uso.
+        \item Redução do Ruído de Comunicação: Observar uma redução de no uso de grupos de mensagens externos (WhatsApp/Telegram) para a comunicação de agendamento de reservas e acompanhamento de tarefas operacionais, direcionando o fluxo para a plataforma SindiGo! \cite{secovi}.
+    \end{itemize}
+\end{itemize}

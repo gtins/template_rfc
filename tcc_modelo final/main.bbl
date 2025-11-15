@@ -1,0 +1,56 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v<VERSION> }
+
+\bibitem[Associação Brasileira de Normas Técnicas (ABNT) 2014]{abnt}
+\abntrefinfo{Associação Brasileira de Normas Técnicas (ABNT)}{ASSOCIAçãO
+  BRASILEIRA DE NORMAS TéCNICAS (ABNT)}{2014}
+{ASSOCIAçãO BRASILEIRA DE NORMAS TéCNICAS (ABNT).
+Norma Brasileira, \textbf{NBR 16280: Gestão de reformas em edificações}.
+  2014.}
+
+\bibitem[Lei n{\textordmasculine} 10.406, de 10 de janeiro de 2002]{codcivil}
+\abntrefinfo{Lei\ldots}{Lei\ldots}{a}
+{LEI n{\textordmasculine} 10.406, de 10 de janeiro de 2002: Institui o código
+  civil.
+Dispon{\'\i}vel em:
+  \url{http://www.planalto.gov.br/ccivil\_03/leis/2002/L10406.htm}.}
+
+\bibitem[Lei n{\textordmasculine} 13.709, de 14 de agosto de 2018]{lgpd}
+\abntrefinfo{Lei\ldots}{Lei\ldots}{b}
+{LEI n{\textordmasculine} 13.709, de 14 de agosto de 2018: Lei geral de
+  proteção de dados pessoais (lgpd).
+Dispon{\'\i}vel em:
+  \url{https://www.gov.br/cidadania/pt-br/acesso-a-informacao/lgpd}.}
+
+\bibitem[Lei n{\textordmasculine} 4.591, de 16 de dezembro de 1964]{lei4591}
+\abntrefinfo{Lei\ldots}{Lei\ldots}{c}
+{LEI n{\textordmasculine} 4.591, de 16 de dezembro de 1964: Dispõe sobre o
+  condomínio em edificações e as incorporações imobiliárias.
+Dispon{\'\i}vel em:
+  \url{http://www.planalto.gov.br/ccivil\_03/leis/L4591.htm}.}
+
+\bibitem[OWASP Top 10]{owasp}
+\abntrefinfo{OWASP\ldots}{OWASP\ldots}{}
+{OWASP Top 10.
+Dispon{\'\i}vel em: \url{https://owasp.org/www-project-top-ten/}.}
+
+\bibitem[Pressman 2016]{pressman}
+\abntrefinfo{Pressman}{Pressman}{2016}
+{PRESSMAN, Roger~S. \textbf{Engenharia de Software: uma abordagem
+  profissional}. 8. ed. [S.l.]: McGraw-Hill, 2016.}
+
+\bibitem[SECOVI -- Sindicato da Habitação]{secovi}
+\abntrefinfo{SECOVI\ldots}{SECOVI\ldots}{}
+{SECOVI -- Sindicato da Habitação.
+Dispon{\'\i}vel em: \url{https://www.secovi.com.br}.}
+
+\bibitem[Sommerville 2011]{sommerville}
+\abntrefinfo{Sommerville}{Sommerville}{2011}
+{SOMMERVILLE, Ian. \textbf{Engenharia de Software}. 10. ed. [S.l.]: Pearson,
+  2011.}
+
+\end{thebibliography}
